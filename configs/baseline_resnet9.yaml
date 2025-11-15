@@ -1,0 +1,52 @@
+# Baseline ResNet9 configuration for MNIST training (FP32)
+# Model architecture and hyperparameters
+
+model:
+  type: ResNet9
+  params:
+    in_channels: 1
+    num_classes: 10
+    base_width: 64
+    dropout: 0.0
+
+training:
+  epochs: 12
+  batch_size: 128
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  
+  optimizer:
+    type: Adam
+    params:
+      betas: [0.9, 0.999]
+      eps: 1.0e-08
+  
+  scheduler:
+    enabled: false
+    type: StepLR
+    params:
+      step_size: 5
+      gamma: 0.5
+
+# Mixed precision training (manual implementation without autocast)
+mixed_precision:
+  enabled: false  # Set to true to enable FP16 training
+  initial_scale: 65536.0  # 2^16
+  growth_factor: 2.0
+  backoff_factor: 0.5
+  growth_interval: 2000
+
+data:
+  dataset: MNIST
+  num_workers: 4
+  pin_memory: true
+
+logging:
+  log_interval: 50  # Log every N training steps
+  tensorboard: true
+  save_best: true
+  output_dir: outputs/baseline
+
+hardware:
+  device: cuda  # cuda, cuda:0, cpu
+

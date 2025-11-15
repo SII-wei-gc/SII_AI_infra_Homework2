@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+*.egg-info/
+.eggs/
+
+# CUTLASS
+src/cutlass_ops/build/
+src/cutlass_ops/dist/
+src/cutlass_ops/cutlass_conv.egg-info/
+
+# Data
+data/
+*.tar.gz
+*.zip
+
+# Outputs
+outputs/*/best_model.pt
+outputs/*/checkpoint_*.pt
+outputs/*/tensorboard/
+
+# Keep structure but ignore large files
+!outputs/.gitkeep
+!outputs/*/config.yaml
+!outputs/*/metrics.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+.cursor

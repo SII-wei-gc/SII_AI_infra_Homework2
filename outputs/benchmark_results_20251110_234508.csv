@@ -1,0 +1,1 @@
+layer_name,batch_size,in_channels,out_channels,height,width,kernel_size,stride,padding,tile_m,tile_n,tile_k,warp_m,warp_n,warp_k,stages,forward_time_ms,backward_time_ms,total_time_ms,forward_gflops,backward_gflops,throughput_samples_per_sec,memory_mb,baseline_forward_ms,baseline_backward_ms,speedup_forward,speedup_backward

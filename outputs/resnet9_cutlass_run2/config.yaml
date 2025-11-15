@@ -1,0 +1,44 @@
+data:
+  dataset: MNIST
+  num_workers: 4
+  pin_memory: true
+hardware:
+  device: cuda
+logging:
+  log_interval: 50
+  output_dir: outputs/resnet9_cutlass_run2
+  save_best: true
+  tensorboard: true
+mixed_precision:
+  backoff_factor: 0.5
+  enabled: true
+  growth_factor: 2.0
+  growth_interval: 2000
+  initial_scale: 65536.0
+model:
+  params:
+    base_width: 64
+    dropout: 0.0
+    in_channels: 1
+    num_classes: 10
+  type: ResNet9Cutlass
+pytorch_amp:
+  enabled: false
+training:
+  batch_size: 128
+  epochs: 12
+  learning_rate: 0.001
+  optimizer:
+    params:
+      betas:
+      - 0.9
+      - 0.999
+      eps: 1.0e-08
+    type: Adam
+  scheduler:
+    enabled: false
+    params:
+      gamma: 0.5
+      step_size: 5
+    type: StepLR
+  weight_decay: 0.0001

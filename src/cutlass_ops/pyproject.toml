@@ -1,0 +1,23 @@
+[build-system]
+# 构建扩展时需要的最小依赖
+requires = [
+  "setuptools>=61",
+  "wheel",
+  "torch"      # 因为用到了 torch.utils.cpp_extension
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cutlass_conv"
+version = "0.1.0"
+description = "CUTLASS-based convolution CUDA extension for PyTorch"
+requires-python = ">=3.8"
+dependencies = [
+  "torch"
+]
+
+# 可选：只是为了更规范，可以随便填
+authors = [
+  { name = "Gengchen Wei" },
+  { email = "weigengchen@sii.edu.cn" }
+]
